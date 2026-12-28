@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "com.scryhat.entityskills.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": ["LivingState"],
+  "client": ["RenderState", "WarningRenderer"],
+  "injectors": {"defaultRequire": 1}
+}

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "scryhat_entity_skills_client_test",
+  "version": "1.0.0",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": ["com.scryhat.entityskills.test.WarningClientTest"]
+  }
+}

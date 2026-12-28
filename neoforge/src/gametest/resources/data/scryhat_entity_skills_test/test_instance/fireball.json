@@ -1,0 +1,5 @@
+{
+  "type":"minecraft:function", "environment":"minecraft:default",
+  "function":"scryhat_entity_skills_test:fireball", "structure":"minecraft:empty",
+  "max_ticks":60, "padding":18
+}

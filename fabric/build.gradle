@@ -5,4 +5,37 @@ plugins {
 dependencies {
     minecraft 'com.mojang:minecraft:26.2'
     implementation 'net.fabricmc:fabric-loader:0.20.1'
+    implementation 'net.fabricmc.fabric-api:fabric-api:0.156.0+26.2'
+}
+
+sourceSets {
+    clientTest {
+        compileClasspath += main.output + main.compileClasspath
+        runtimeClasspath += main.output + main.runtimeClasspath
+        resources.srcDir rootProject.file('common/src/gametest/resources')
+    }
+}
+
+loom {
+    mods {
+        scryhat_entity_skills { sourceSet sourceSets.main }
+        scryhat_entity_skills_test { sourceSet sourceSets.gametest }
+        scryhat_entity_skills_client_test { sourceSet sourceSets.clientTest }
+    }
+    runs {
+        clientTest {
+            client()
+            source sourceSets.clientTest
+            vmArg '-Dfabric.client.gametest'
+            vmArg '-Dfabric.client.gametest.defaultTimeout=1200'
+            runDir 'build/client-test'
+        }
+        gametest {
+            server()
+            source sourceSets.gametest
+            vmArg '-Dfabric-api.gametest'
+            vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.get()}/gametest-results.xml"
+            runDir 'build/gametest'
+        }
+    }
 }

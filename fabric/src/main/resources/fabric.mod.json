@@ -3,11 +3,16 @@
   "id": "scryhat_entity_skills",
   "version": "${version}",
   "name": "ScryHat Entity Skills",
+  "mixins": ["scryhat_entity_skills.mixins.json"],
   "entrypoints": {
-    "main": ["com.scryhat.entityskills.EntitySkillsFabric"]
+    "main": ["com.scryhat.entityskills.EntitySkillsFabric"],
+    "client": ["com.scryhat.entityskills.EntitySkillsClient"]
   },
   "depends": {
     "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "spell_engine": ">=1.10.9 <1.11",
+    "spell_power": ">=1.6.2",
     "minecraft": "26.2",
     "java": ">=25"
   }

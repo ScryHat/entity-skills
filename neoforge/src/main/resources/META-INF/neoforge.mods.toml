@@ -8,6 +8,19 @@ version="${version}"
 displayName="ScryHat Entity Skills"
 description="Minecraft mod for shared player and mob abilities, including configurable attack telegraphs."
 
+[[mixins]]
+config="scryhat_entity_skills.mixins.json"
+
+[[dependencies.scryhat_entity_skills]]
+modId="spell_engine"
+type="required"
+versionRange="[1.10.9,1.11)"
+
+[[dependencies.scryhat_entity_skills]]
+modId="spell_power"
+type="required"
+versionRange="[1.6.2,)"
+
 [[dependencies.scryhat_entity_skills]]
 modId="neoforge"
 type="required"

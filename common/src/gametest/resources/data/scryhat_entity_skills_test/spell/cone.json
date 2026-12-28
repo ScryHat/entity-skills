@@ -1,0 +1,8 @@
+{
+  "school": "spell_power:fire",
+  "range": 4,
+  "active": {"cast": {"duration": 0.5, "haste_affected": false}},
+  "target": {"type": "AREA", "area": {"angle_degrees": 90}},
+  "deliver": {"type": "DIRECT"},
+  "impacts": [{"action": {"type": "DAMAGE", "damage": {"spell_power_coefficient": 1}}}]
+}

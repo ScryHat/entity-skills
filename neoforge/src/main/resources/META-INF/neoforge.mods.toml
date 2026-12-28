@@ -1,0 +1,19 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="scryhat_entity_skills"
+version="${version}"
+displayName="ScryHat Entity Skills"
+description="Minecraft mod for shared player and mob abilities, including configurable attack telegraphs."
+
+[[dependencies.scryhat_entity_skills]]
+modId="neoforge"
+type="required"
+versionRange="[26.2.0.95,26.3)"
+
+[[dependencies.scryhat_entity_skills]]
+modId="minecraft"
+type="required"
+versionRange="[26.2]"

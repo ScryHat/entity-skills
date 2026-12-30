@@ -102,3 +102,19 @@ run `:fabric:jar :neoforge:jar`, and use the matching jar on the compile and
 development runtime classpaths without bundling it. No sibling checkout is
 needed. Wizards 3.1.3.003 and its dependencies are test-only; the client test
 uses just the fixture spells. All test worlds live under loader build directories.
+
+## Releases
+
+Every push and pull request runs the read-only Fabric and NeoForge builds and
+both server GameTest suites. Only a push to `main` that passes those checks
+can invoke the shared ScryHat publication workflow.
+
+Entity Skills is unreleased. Merge the shared catalog configuration first.
+Only add or update a root `release.json` for an intentional release. It must
+contain exactly `version`, `channel` and a plain-text `changelog`. Use
+`x.y.z-beta.N` for channel `beta` or `x.y.z` for channel `stable`.
+
+In the same change, set the `subprojects` version in `build.gradle` to match
+`release.json` exactly. The pipeline does not inject a version: both built
+JAR descriptors must match. A snapshot without a manifest stays unpublished.
+Pull requests and review branches never publish, even with a manifest.
